@@ -11,6 +11,7 @@ def _get_team_statistics(
         "losses": 0,
         "draws": 0,
         "goals_for": 0,
+        "goals_against": 0,
     }
 
     for game in matches:
@@ -22,8 +23,10 @@ def _get_team_statistics(
 
         if is_home:
             statistics["goals_for"] += game["FTHG"]
+            statistics["goals_against"] += game["FTAG"]
         else:
             statistics["goals_for"] += game["FTAG"]
+            statistics["goals_against"] += game["FTHG"]
 
         match game["FTR"]:
             case "H":
@@ -83,3 +86,10 @@ def count_team_goals_for(
     team: str,
 ) -> int:
     return _get_team_statistics(matches, team)["goals_for"]
+
+
+def count_team_goals_against(
+    matches: Iterable[dict],
+    team: str,
+) -> int:
+    return _get_team_statistics(matches, team)["goals_against"]
